@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Form Validation</title>
+</head>
+
+<body>
+
+    <h1>Student Registration Form</h1>
+
+    <form onsubmit="return validateForm()">
+
+        Name:
+        <input type="text" id="name">
+        <br><br>
+
+        Email:
+        <input type="text" id="email">
+        <br><br>
+
+        Password:
+        <input type="password" id="password">
+        <br><br>
+
+        <button type="submit">Register</button>
+
+    </form>
+
+    <h3 id="output"></h3>
+
+    <script>
+
+        function validateForm() {
+
+            let name = document.getElementById("name").value;
+
+            let email = document.getElementById("email").value;
+
+            let password = document.getElementById("password").value;
+
+            if (name.trim() === "") {
+
+                alert("Please enter your name");
+                return false;
+
+            }
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+
+                alert("Enter a valid email");
+                return false;
+
+            }
+
+            if (password.length < 6) {
+
+                alert("Password must be at least 6 characters");
+                return false;
+
+            }
+
+            document.getElementById("output").innerHTML =
+                "Registration Successful!";
+
+            return false;
+
+        }
+
+    </script>
+
+</body>
+
+</html>
